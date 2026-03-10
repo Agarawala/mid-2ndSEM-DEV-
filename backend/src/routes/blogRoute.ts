@@ -5,6 +5,6 @@ import { createBlog, getallBlog } from "../controller/blogController";
 const blogRouter = Router();
 
 blogRouter.post("/createBlog",createBlog);
-blogRouter.get("/getBlog", getallBlog);
+blogRouter.get("/getallBlog", getallBlog);
 
 export default blogRouter;

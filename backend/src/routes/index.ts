@@ -9,7 +9,7 @@ const app = express()
 const router = Router();
 
 router.use("/auth", authRoute);
-app.use(authmiddlware)
+router.use(authmiddlware)
 router.use("/blogs", blogRouter);
 router.use("/upload", upload);
 

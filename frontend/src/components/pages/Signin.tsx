@@ -29,8 +29,8 @@ export function Signin() {
         email,
         password,
       });
-
-      localStorage.setItem("token", response.data.token);
+       console.log(response.data);
+      localStorage.setItem("token", response.data.message.token);
       navigate("/home");
     } catch {
       setErrorMessage("Login failed. Please check your credentials.");

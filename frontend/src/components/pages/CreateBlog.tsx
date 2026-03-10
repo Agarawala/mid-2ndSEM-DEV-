@@ -12,7 +12,7 @@ export default function CreateBlog() {
   async function handleClick() {
     setIsLoading(true);
     setErrorMessage("");
-
+ 
     try {
       await apiClient.post("/blogs/createBlog", {
         title,

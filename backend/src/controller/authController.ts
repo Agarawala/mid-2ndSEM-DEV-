@@ -54,16 +54,19 @@ export const login = async (req: Request, res: Response) => {
       message: "User not exists",
     });
   }
-  bcrypt.compareSync(data.password , user.password) 
-   if( bcrypt.compareSync(data.password , user.password) ){
+
+   if(!bcrypt.compareSync(data.password , user.password) ){
      return res.json({
       message : "wrong password"
      })
    }
-  const token = jwt.sign(
+
+  const token = jwt .sign(
     {userId: user.id },
     ENV.JWT_SECRET,
   );
+
+  console.log(token);
 
   res.json({
     message: {

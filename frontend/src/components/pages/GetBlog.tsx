@@ -6,11 +6,11 @@ export default function GetBlog({ title, content, author }) {
   return (
     <div>
       <div
-        style={{ height: "300px", width: "300px", border: "3px solid black" }}
+        style={{ height: "300px", width: "300px", border: "3px solid black" , margin : "30px", padding: "10px"}}
       >
-        <div>{title}</div>
-        <div>{content}</div>
-        <div>{author}</div>
+        <div>title : {title}</div>
+        <div>content : {content}</div>
+        <div>author : {author}</div>
       </div>
     </div>
   );

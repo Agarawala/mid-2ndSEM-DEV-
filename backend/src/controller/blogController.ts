@@ -4,6 +4,7 @@ import { prisma } from "../../db";
 
 export const createBlog = async (req: Request, res: Response) => {
   const { success, data } = blogSchema.safeParse(req.body);
+  
   if (!success) {
     return res.json({
       message: "wrong inputs",
@@ -31,6 +32,7 @@ const user = await prisma.user.findFirst({
       content: blogs.Content,
     },
   });
+  
 };
 
 export const getallBlog = async (req: Request, res: Response) => {
