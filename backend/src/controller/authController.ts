@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import bcrypt from "bcrypt";
+import bcrypt, { compare, compareSync } from "bcrypt";
 import jwt from "jsonwebtoken";
 import { prisma } from "../../db";
 import ENV from "../utils/config";
@@ -54,7 +54,8 @@ export const login = async (req: Request, res: Response) => {
       message: "User not exists",
     });
   }
-   if(data.password != user.password){
+  bcrypt.compareSync(data.password , user.password) 
+   if( bcrypt.compareSync(data.password , user.password) ){
      return res.json({
       message : "wrong password"
      })
