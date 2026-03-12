@@ -12,11 +12,11 @@ export default function CreateBlog() {
   async function handleClick() {
     setIsLoading(true);
     setErrorMessage("");
- 
+
     try {
       await apiClient.post("/blogs/createBlog", {
         title,
-        content
+        content,
       });
     } catch {
       setErrorMessage("failed");
@@ -44,7 +44,13 @@ export default function CreateBlog() {
         placeholder="Content"
         className="w-full rounded border p-2"
       />
-
+      <input
+        type= "file"
+        // value={}
+        // onChange={(event) => setContent(event.target.value)}
+        placeholder="upload-image"
+        className="w-full rounded border p-2"
+      />
       <button
         type="button"
         onClick={handleClick}

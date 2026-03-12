@@ -8,13 +8,13 @@ export const authmiddlware = (
   next: NextFunction,
 ) => {
   try {
-    const authHeader = req.headers.token;
+    const authHeader = req.headers.token as string;
     if (!authHeader) {
       return res.json({
         message: "token header missing",
       });
     }
-    const obj = jwt.verify(authHeader as string, ENV.JWT_SECRET) as JwtPayload;
+    const obj = jwt.verify(authHeader , ENV.JWT_SECRET) as JwtPayload;
     req.userId = obj.userId;
     console.log(req.userId);
     next();
