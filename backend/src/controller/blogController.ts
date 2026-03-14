@@ -22,7 +22,8 @@ const user = await prisma.user.findFirst({
       title: data.title,
       Content: data.content,
       userId: Number(req.userId),
-      author : user?.name!
+      author : user?.name!,
+     
     },
   });
 
